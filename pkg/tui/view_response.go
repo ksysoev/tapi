@@ -41,7 +41,7 @@ func (m Model) formatResponse(resp request.ResponseMsg) string {
 	b.WriteString(styles.LabelStyle.Render("Headers:"))
 	b.WriteString("\n")
 	for key, values := range resp.Headers {
-		b.WriteString(fmt.Sprintf("  %s: %s\n", key, strings.Join(values, ", ")))
+		_, _ = fmt.Fprintf(&b, "  %s: %s\n", key, strings.Join(values, ", "))
 	}
 
 	b.WriteString("\n")
