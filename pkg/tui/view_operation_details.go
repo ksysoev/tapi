@@ -60,7 +60,7 @@ func (m Model) getOperationDetails() string {
 			if param.Required {
 				required = lipgloss.NewStyle().Foreground(styles.Danger).Render(" *")
 			}
-			b.WriteString(fmt.Sprintf("  • %s (%s)%s - %s\n", param.Name, param.In, required, param.Description))
+			_, _ = fmt.Fprintf(&b, "  • %s (%s)%s - %s\n", param.Name, param.In, required, param.Description)
 		}
 		b.WriteString("\n")
 	}
@@ -69,7 +69,7 @@ func (m Model) getOperationDetails() string {
 		b.WriteString(styles.LabelStyle.Render("Request Body:"))
 		b.WriteString("\n")
 		for contentType := range op.RequestBody.Content {
-			b.WriteString(fmt.Sprintf("  • %s\n", contentType))
+			_, _ = fmt.Fprintf(&b, "  • %s\n", contentType)
 		}
 		b.WriteString("\n")
 	}
@@ -78,7 +78,7 @@ func (m Model) getOperationDetails() string {
 		b.WriteString(styles.LabelStyle.Render("Responses:"))
 		b.WriteString("\n")
 		for status, resp := range op.Responses {
-			b.WriteString(fmt.Sprintf("  • %s - %s\n", status, resp.Description))
+			_, _ = fmt.Fprintf(&b, "  • %s - %s\n", status, resp.Description)
 		}
 		b.WriteString("\n")
 	}
